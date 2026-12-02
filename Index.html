@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CUNITECH: gestión inteligente de criaderos de conejos con reproducción, sanidad, reportes e Inteligencia Artificial.">
+    <title>CUNITECH - Gestión Inteligente de Criaderos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== SPRITE DE ÍCONOS SVG ========== -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="i-rabbit" viewBox="0 0 24 24"><path d="M13 16a3 3 0 0 1 2.24 5"/><path d="M18 12h.01"/><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3"/><path d="M20 8.54V4a2 2 0 1 0-4 0v3"/><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol>
+
+        <!-- Íconos nuevos -->
+        <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+        <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+        <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
+        <symbol id="i-layout" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+        <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+        <symbol id="i-key-user" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></symbol>
+    </svg>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="nav-wrap" id="navbar">
+        <nav class="nav">
+            <a href="#inicio" class="logo">
+                <span class="logo-mark"><svg class="icon"><use href="#i-rabbit"/></svg></span>
+                <span>CUNI<b>TECH</b></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#caracteristicas" class="nav-link">Funciones</a>
+                <a href="#modulos" class="nav-link">Módulos</a>
+                <a href="#roles" class="nav-link">Roles</a>
+                <a href="#tecnologia" class="nav-link">Tecnología</a>
+                <a href="#insight" class="nav-link">Insight</a> 
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+
+                <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
+                    <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+                    <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+                </button>
+                <a href="https://cunitech.vercel.app" class="btn btn-primary btn-sm nav-cta" target="_blank" rel="noopener">Abrir app</a>
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+                    <svg class="icon icon-open"><use href="#i-menu"/></svg>
+                    <svg class="icon icon-close"><use href="#i-close"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========== HERO ========== -->
+        <section class="hero" id="inicio">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="grid-bg"></div>
+
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <span class="badge reveal">
+                        <svg class="icon"><use href="#i-sparkle"/></svg>
+                        Potenciado con Inteligencia Artificial
+                    </span>
+
+                    <h1 class="reveal" data-delay="1">
+                        Gestión profesional <br>de <em>criaderos</em>
+                    </h1>
+
+                    <p class="reveal" data-delay="2">
+                        Digitaliza y centraliza los datos de tu granja de conejos: sin papel, sin pérdida de
+                        información y con decisiones apoyadas en Inteligencia Artificial. Controla reproducción,
+                        alimentación, salud y reportes desde la web o desde tu celular Android.
+                    </p>
+
+                    <div class="buttons reveal" data-delay="3">
+                        <a href="https://cunitech.vercel.app" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+                            <svg class="icon"><use href="#i-globe"/></svg>
+                            Ir a la Web App
+                            <svg class="icon arrow"><use href="#i-arrow"/></svg>
+                        </a>
+                        <a href="URL_DE_DESCARGA_APK" class="btn btn-secondary btn-lg" download>
+                            <svg class="icon"><use href="#i-phone"/></svg>
+                            Descargar App Móvil
+                        </a>
+                    </div>
+
+                    <ul class="trust reveal" data-delay="4">
+                        <li><svg class="icon"><use href="#i-check"/></svg> Web y móvil</li>
+                        <li><svg class="icon"><use href="#i-check"/></svg> Alertas en tiempo real</li>
+                        <li><svg class="icon"><use href="#i-check"/></svg> Reportes PDF y Excel</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual reveal" data-delay="2">
+                    <div class="visual-frame" id="tiltFrame">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVvhvnBS2yYbnkjKS2QFnSY0xMw0z4y0e8iTki_YFYXjjo5JuncgP3wDrF&s=10" alt="Conejo" class="hero-image">
+
+                        <div class="float-card fc-1">
+                            <span class="fc-icon green"><svg class="icon"><use href="#i-bell"/></svg></span>
+                            <div>
+                                <strong>Parto próximo</strong>
+                                <small>Alerta automática</small>
+                            </div>
+                        </div>
+
+                        <div class="float-card fc-2">
+                            <span class="fc-icon brown"><svg class="icon"><use href="#i-shield"/></svg></span>
+                            <div>
+                                <strong>Vacunación al día</strong>
+                                <small>Registrada por veterinario</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ESTADÍSTICAS ========== -->
+        <section class="stats">
+            <div class="stats-inner">
+                <div class="stat reveal">
+                    <span class="stat-num"><span data-count="9">0</span></span>
+                    <span class="stat-label">Módulos integrados</span>
+                </div>
+                <div class="stat reveal" data-delay="1">
+                    <span class="stat-num"><span data-count="3">0</span></span>
+                    <span class="stat-label">Roles con permisos propios</span>
+                </div>
+                <div class="stat reveal" data-delay="2">
+                    <span class="stat-num"><span data-count="2">0</span></span>
+                    <span class="stat-label">Plataformas: Web y Android</span>
+                </div>
+                <div class="stat reveal" data-delay="3">
+                    <span class="stat-num"><span data-count="100">0</span>%</span>
+                    <span class="stat-label">Registros digitales, sin papel</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CARACTERÍSTICAS ========== -->
+        <section class="features" id="caracteristicas">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Características</span>
+                    <h2>¿Qué ofrece <em>CUNITECH</em>?</h2>
+                    <p>Todo lo que necesitas para llevar el control de tu criadero en una sola plataforma.</p>
+                </div>
+
+                <div class="purpose reveal">
+                    <div class="purpose-item">
+                        <span class="ico-box"><svg class="icon"><use href="#i-file"/></svg></span>
+                        <div><strong>Adiós al papel</strong><p>Todos los registros del criadero quedan digitales y organizados.</p></div>
+                    </div>
+                    <div class="purpose-item">
+                        <span class="ico-box"><svg class="icon"><use href="#i-database"/></svg></span>
+                        <div><strong>Sin pérdida de información</strong><p>Los datos viven en una base de datos central y segura.</p></div>
+                    </div>
+                    <div class="purpose-item">
+                        <span class="ico-box"><svg class="icon"><use href="#i-bot"/></svg></span>
+                        <div><strong>Decisiones con IA</strong><p>Diagnósticos y recomendaciones generados con Google Gemini.</p></div>
+                    </div>
+                </div>
+
+                <div class="grid">
+                    <article class="card reveal">
+                        <span class="card-icon"><svg class="icon"><use href="#i-rabbit"/></svg></span>
+                        <h3>Gestión de Conejos</h3>
+                        <p>Registra, edita y consulta la información de todos los conejos del criadero con un control total de sus estados y razas.</p>
+                        <span class="card-link">Módulo 01</span>
+                    </article>
+
+                    <article class="card reveal" data-delay="1">
+                        <span class="card-icon"><svg class="icon"><use href="#i-heart"/></svg></span>
+                        <h3>Reproducción Inteligente</h3>
+                        <p>Controla montas, gestaciones y partos. El sistema calcula automáticamente las fechas probables de parto.</p>
+                        <span class="card-link">Módulo 02</span>
+                    </article>
+
+                    <article class="card reveal" data-delay="2">
+                        <span class="card-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+                        <h3>Historial Sanitario</h3>
+                        <p>Lleva un control estricto de tratamientos y vacunas, permitiendo que solo el veterinario registre la salud.</p>
+                        <span class="card-link">Módulo 03</span>
+                    </article>
+
+                    <article class="card reveal">
+                        <span class="card-icon"><svg class="icon"><use href="#i-bot"/></svg></span>
+                        <h3>CUNITECH Insight (IA)</h3>
+                        <p>Utiliza Inteligencia Artificial (Gemini) para analizar tu criadero y darte recomendaciones personalizadas en voz alta.</p>
+                        <span class="card-link">Módulo 04</span>
+                    </article>
+
+                    <article class="card reveal" data-delay="1">
+                        <span class="card-icon"><svg class="icon"><use href="#i-bell"/></svg></span>
+                        <h3>Notificaciones en Tiempo Real</h3>
+                        <p>Recibe alertas instantáneas cuando un parto esté cerca o cuando un conejo requiera atención médica.</p>
+                        <span class="card-link">Módulo 05</span>
+                    </article>
+
+                    <article class="card reveal" data-delay="2">
+                        <span class="card-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+                        <h3>Reportes y Exportación</h3>
+                        <p>Visualiza gráficas de rendimiento y descarga reportes en PDF y Excel para tomar mejores decisiones.</p>
+                        <span class="card-link">Módulo 06</span>
+                    </article>
+                </div>
+
+                <div class="exp">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Diseño y experiencia</span>
+                        <h2>Pensada para usarse <em>en el campo</em></h2>
+                        <p>Una interfaz clara que funciona igual de bien en el computador y en el celular.</p>
+                    </div>
+
+                    <div class="bento">
+                        <article class="bento-cell notif reveal">
+                            <span class="ico-box"><svg class="icon"><use href="#i-bell"/></svg></span>
+                            <h3>Notificaciones en tiempo real</h3>
+                            <p>La campanita muestra un badge con el número de alertas y se actualiza sola cuando otro usuario registra un parto o cambia el estado de un conejo. El panel flotante muestra hasta 5 notificaciones con scroll.</p>
+                            <div class="notif-demo" aria-hidden="true">
+                                <div class="nd-item">
+                                    <span class="nd-ico g"><svg class="icon"><use href="#i-bell"/></svg></span>
+                                    <div><strong>Parto próximo</strong><small>Una coneja pare en 2 días</small></div>
+                                </div>
+                                <div class="nd-item">
+                                    <span class="nd-ico b"><svg class="icon"><use href="#i-shield"/></svg></span>
+                                    <div><strong>Estado actualizado</strong><small>Un conejo pasó a "En tratamiento"</small></div>
+                                </div>
+                                <div class="nd-item">
+                                    <span class="nd-ico g"><svg class="icon"><use href="#i-heart"/></svg></span>
+                                    <div><strong>Nuevo parto registrado</strong><small>Registrado por el Ayudante</small></div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="bento-cell reveal" data-delay="1">
+                            <span class="ico-box"><svg class="icon"><use href="#i-phone"/></svg></span>
+                            <h3>Diseño responsivo</h3>
+                            <p>El menú lateral se colapsa en móviles y las tarjetas se reorganizan en 1 o 2 columnas según el espacio.</p>
+                        </article>
+
+                        <article class="bento-cell reveal" data-delay="2">
+                            <span class="ico-box"><svg class="icon"><use href="#i-moon"/></svg></span>
+                            <h3>Modo claro y oscuro</h3>
+                            <p>Toda la app tiene tema claro y oscuro, siempre con la paleta CUNITECH: marrón, beige y verde.</p>
+                        </article>
+
+                        <article class="bento-cell reveal" data-delay="1">
+                            <span class="ico-box"><svg class="icon"><use href="#i-file"/></svg></span>
+                            <h3>Estados vacíos amigables</h3>
+                            <p>Sin conejos, tratamientos o notificaciones, verás un ícono y un texto explicativo en vez de una pantalla en blanco.</p>
+                            <div class="empty-demo" aria-hidden="true">
+                                <svg class="icon"><use href="#i-rabbit"/></svg>
+                                <span>Aún no hay conejos registrados</span>
+                            </div>
+                        </article>
+
+                        <article class="bento-cell reveal" data-delay="2">
+                            <span class="ico-box"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                            <h3>Identidad visual</h3>
+                            <p>Logo del conejo, animaciones suaves, mensajes flotantes (Snackbars) con estilo premium y un botón flotante para abrir la IA.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== MÓDULOS ========== -->
+        <section class="modules" id="modulos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Módulos</span>
+                    <h2>Todo el criadero en <em>9 módulos</em></h2>
+                    <p>Selecciona un módulo para ver exactamente qué hace.</p>
+                </div>
+
+                <div class="mods reveal">
+                    <div class="mod-tabs" role="tablist" aria-label="Módulos de CUNITECH">
+                        <button class="mod-tab" role="tab" id="tab-inicio" aria-selected="true" aria-controls="mod-inicio"><svg class="icon"><use href="#i-layout"/></svg>Inicio (Dashboard)</button>
+                        <button class="mod-tab" role="tab" id="tab-conejos" aria-selected="false" aria-controls="mod-conejos"><svg class="icon"><use href="#i-rabbit"/></svg>Conejos</button>
+                        <button class="mod-tab" role="tab" id="tab-alimentacion" aria-selected="false" aria-controls="mod-alimentacion"><svg class="icon"><use href="#i-utensils"/></svg>Alimentación</button>
+                        <button class="mod-tab" role="tab" id="tab-reproduccion" aria-selected="false" aria-controls="mod-reproduccion"><svg class="icon"><use href="#i-heart"/></svg>Reproducción</button>
+                        <button class="mod-tab" role="tab" id="tab-salud" aria-selected="false" aria-controls="mod-salud"><svg class="icon"><use href="#i-shield"/></svg>Salud</button>
+                        <button class="mod-tab" role="tab" id="tab-reportes" aria-selected="false" aria-controls="mod-reportes"><svg class="icon"><use href="#i-chart"/></svg>Reportes</button>
+                        <button class="mod-tab" role="tab" id="tab-usuarios" aria-selected="false" aria-controls="mod-usuarios"><svg class="icon"><use href="#i-users"/></svg>Usuarios</button>
+                        <button class="mod-tab" role="tab" id="tab-notificaciones" aria-selected="false" aria-controls="mod-notificaciones"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</button>
+                        <button class="mod-tab" role="tab" id="tab-insight" aria-selected="false" aria-controls="mod-insight"><svg class="icon"><use href="#i-bot"/></svg>CUNITECH Insight</button>
+                    </div>
+
+                    <div class="mod-panels">
+                        <article class="mod-panel" id="mod-inicio" role="tabpanel" aria-labelledby="tab-inicio">
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-layout"/></svg></span><div><h3>Inicio (Dashboard)</h3><span class="mp-sub">Resumen general del criadero</span></div></div>
+                            <p>Una vista general para saber cómo está tu criadero de un solo vistazo.</p>
+                            <ul class="tick-list cols">
+                                <li>Total de conejos</li>
+                                <li>Partos del mes</li>
+                                <li>Porcentaje de supervivencia</li>
+                                <li>Cantidad de alertas</li>
+                                <li>Próximos partos, con los días restantes</li>
+                                <li>Lista de conejas activas</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-conejos" role="tabpanel" aria-labelledby="tab-conejos" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-rabbit"/></svg></span><div><h3>Conejos</h3><span class="mp-sub">Crear, consultar, editar y eliminar</span></div></div>
+                            <p>Registro completo de cada animal del criadero, con formulario validado.</p>
+                            <ul class="tick-list cols">
+                                <li>Chapeta/ID, raza y género</li>
+                                <li>Peso y fecha de nacimiento</li>
+                                <li>Jaula y estado reproductivo</li>
+                                <li>Estado de salud: Saludable, Enfermo o En tratamiento</li>
+                                <li>Filtros por género y por estado</li>
+                                <li>Búsqueda de texto</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-alimentacion" role="tabpanel" aria-labelledby="tab-alimentacion" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-utensils"/></svg></span><div><h3>Alimentación</h3><span class="mp-sub">Consumo diario por jaula</span></div></div>
+                            <p>Controla cuánto alimento se consume cada día y qué jaulas faltan por registrar.</p>
+                            <ul class="tick-list cols">
+                                <li>Registro diario de consumo por jaula</li>
+                                <li>Progreso del día (por ejemplo, "0 de X jaulas registradas")</li>
+                                <li>Total de kg consumidos hoy</li>
+                                <li>Historial reciente</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-reproduccion" role="tabpanel" aria-labelledby="tab-reproduccion" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-heart"/></svg></span><div><h3>Reproducción</h3><span class="mp-sub">Montas, nacimientos y crías</span></div></div>
+                            <p>Gestión completa de apareamientos, con cálculo automático de la fecha probable de parto.</p>
+                            <ul class="tick-list cols">
+                                <li>Registro de monta (macho y hembra)</li>
+                                <li>Fechas de palpación, parto y destete</li>
+                                <li>Fecha probable de parto calculada automáticamente (30 a 31 días)</li>
+                                <li>Partos con crías vivas, muertas y adoptadas</li>
+                                <li>Listado de crías (solo muestra las vivas)</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-salud" role="tabpanel" aria-labelledby="tab-salud" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-shield"/></svg></span><div><h3>Salud</h3><span class="mp-sub">Tratamientos y vacunas</span></div></div>
+                            <p>Un historial sanitario confiable: solo el Veterinario puede crear, editar o eliminar tratamientos.</p>
+                            <ul class="tick-list cols">
+                                <li>Listado de tratamientos y vacunas</li>
+                                <li>Medicamento y dosis</li>
+                                <li>Fecha de aplicación</li>
+                                <li>Fecha de la próxima dosis</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-reportes" role="tabpanel" aria-labelledby="tab-reportes" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-chart"/></svg></span><div><h3>Reportes</h3><span class="mp-sub">Gráficas y exportación</span></div></div>
+                            <p>Visualiza el rendimiento del criadero y llévate los datos en el formato que necesites.</p>
+                            <ul class="tick-list cols">
+                                <li>Gráficas interactivas de crecimiento de población</li>
+                                <li>Gráficas de mortalidad</li>
+                                <li>Gráficas de peso promedio</li>
+                                <li>Exportación a PDF con logo y diseño</li>
+                                <li>Exportación a CSV/Excel con separador ";" y BOM UTF-8, para que Excel en español lo abra sin problemas</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-usuarios" role="tabpanel" aria-labelledby="tab-usuarios" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-users"/></svg></span><div><h3>Usuarios</h3><span class="mp-sub">Solo Administrador</span></div></div>
+                            <p>No existe registro público: el Administrador gestiona todas las cuentas desde su panel.</p>
+                            <ul class="tick-list cols">
+                                <li>Crear usuarios (correo, nombre, rol y contraseña segura)</li>
+                                <li>Editar el rol</li>
+                                <li>Activar o desactivar cuentas</li>
+                                <li>Eliminar usuarios</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-notificaciones" role="tabpanel" aria-labelledby="tab-notificaciones" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-bell"/></svg></span><div><h3>Notificaciones en tiempo real</h3><span class="mp-sub">Supabase Realtime (WebSockets)</span></div></div>
+                            <p>Las alertas llegan solas, sin recargar la pantalla.</p>
+                            <ul class="tick-list cols">
+                                <li>Campanita en la barra superior con el número de alertas</li>
+                                <li>Se actualizan cuando otro usuario registra un parto o cambia el estado de un conejo</li>
+                                <li>Panel flotante con hasta 5 notificaciones visibles y scroll</li>
+                            </ul>
+                        </article>
+
+                        <article class="mod-panel" id="mod-insight" role="tabpanel" aria-labelledby="tab-insight" hidden>
+                            <div class="mp-head"><span class="ico-box"><svg class="icon"><use href="#i-bot"/></svg></span><div><h3>CUNITECH Insight (IA)</h3><span class="mp-sub">Google Gemini 2.0-flash</span></div></div>
+                            <p>Un panel de Inteligencia Artificial que analiza el contexto del criadero y te dice qué hacer.</p>
+                            <ul class="tick-list cols">
+                                <li>Analiza conejos, partos y mortalidad</li>
+                                <li>Genera un diagnóstico general y 3 recomendaciones</li>
+                                <li>Lee el texto en voz alta con síntesis de voz neuronal</li>
+                                <li>Identifica la raza de un conejo a partir de una foto</li>
+                                <li>Se abre desde un botón flotante (FAB)</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ROLES ========== -->
+        <section class="roles" id="roles">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Seguridad y roles</span>
+                    <h2>Cada persona ve y hace <em>lo que le corresponde</em></h2>
+                    <p>Tres roles con permisos distintos, para que la información de tu criadero esté siempre bien cuidada.</p>
+                </div>
+
+                <div class="roles-grid">
+                    <article class="role-card reveal" style="--rc: var(--primary)">
+                        <span class="ico-box"><svg class="icon"><use href="#i-lock"/></svg></span>
+                        <h3>Administrador</h3>
+                        <span class="role-sub">Acceso total</span>
+                        <span class="rc-label">Puede</span>
+                        <ul class="tick-list">
+                            <li>Acceder a todo el sistema</li>
+                            <li>Gestionar usuarios</li>
+                            <li>Ver reportes completos</li>
+                            <li>Ver el dashboard</li>
+                        </ul>
+                        <span class="rc-label">No puede</span>
+                        <ul class="cross-list">
+                            <li>Modificar tratamientos (es exclusivo del veterinario)</li>
+                        </ul>
+                    </article>
+
+                    <article class="role-card reveal" data-delay="1" style="--rc: var(--accent-dark)">
+                        <span class="ico-box"><svg class="icon"><use href="#i-shield"/></svg></span>
+                        <h3>Veterinario</h3>
+                        <span class="role-sub">Salud del criadero</span>
+                        <span class="rc-label">Puede</span>
+                        <ul class="tick-list">
+                            <li>Acceder al historial clínico y de salud</li>
+                            <li>Crear, editar y eliminar tratamientos: es el único rol que puede</li>
+                            <li>Ver el dashboard y los conejos</li>
+                        </ul>
+                    </article>
+
+                    <article class="role-card reveal" data-delay="2" style="--rc: #c47f0c">
+                        <span class="ico-box"><svg class="icon"><use href="#i-user"/></svg></span>
+                        <h3>Ayudante</h3>
+                        <span class="role-sub">Perfil operativo</span>
+                        <span class="rc-label">Puede</span>
+                        <ul class="tick-list">
+                            <li>Registrar conejos</li>
+                            <li>Registrar la alimentación</li>
+                            <li>Ver reproducción y crías</li>
+                        </ul>
+                        <span class="rc-label">No puede</span>
+                        <ul class="cross-list">
+                            <li>Modificar tratamientos</li>
+                            <li>Gestionar usuarios</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="callout reveal">
+                    <span class="ico-box"><svg class="icon"><use href="#i-key-user"/></svg></span>
+                    <div>
+                        <strong>Sin registro público</strong>
+                        <p>Nadie puede crearse una cuenta por su cuenta. El Administrador crea cada usuario desde el panel, asigna correo, nombre y rol, y define una contraseña segura (con mayúscula y número). No se envía ningún correo: el Administrador le entrega la contraseña al empleado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TECNOLOGÍA Y FLUJOS ========== -->
+        <section class="tech" id="tecnologia">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Tecnología</span>
+                    <h2>Una arquitectura <em>moderna y segura</em></h2>
+                    <p>Un cliente Flutter, un backend en Supabase y la Inteligencia Artificial de Google Gemini.</p>
+                </div>
+
+                <div class="arch reveal">
+                    <div class="arch-col">
+                        <span class="arch-tag">Cliente</span>
+                        <h3>Flutter (Dart)</h3>
+                        <ul class="arch-items">
+                            <li><svg class="icon"><use href="#i-monitor"/></svg>Web en Chrome</li>
+                            <li><svg class="icon"><use href="#i-phone"/></svg>Android (APK)</li>
+                            <li><svg class="icon"><use href="#i-layers"/></svg>Estado con GetX</li>
+                        </ul>
+                    </div>
+
+                    <div class="arch-link"><svg class="icon"><use href="#i-arrow"/></svg></div>
+
+                    <div class="arch-col core">
+                        <span class="arch-tag">Backend</span>
+                        <h3>Supabase</h3>
+                        <ul class="arch-items">
+                            <li><svg class="icon"><use href="#i-database"/></svg>PostgreSQL protegido con RLS</li>
+                            <li><svg class="icon"><use href="#i-lock"/></svg>Supabase Auth (autenticación)</li>
+                            <li><svg class="icon"><use href="#i-server"/></svg>Edge Functions (Deno / TypeScript)</li>
+                            <li><svg class="icon"><use href="#i-zap"/></svg>Realtime (WebSockets)</li>
+                        </ul>
+                    </div>
+
+                    <div class="arch-link"><svg class="icon"><use href="#i-arrow"/></svg></div>
+
+                    <div class="arch-col">
+                        <span class="arch-tag">Inteligencia Artificial</span>
+                        <h3>Google Gemini</h3>
+                        <ul class="arch-items">
+                            <li><svg class="icon"><use href="#i-sparkle"/></svg>Modelo 2.0-flash</li>
+                            <li><svg class="icon"><use href="#i-bot"/></svg>Texto y recomendaciones</li>
+                            <li><svg class="icon"><use href="#i-camera"/></svg>Visión (identifica razas)</li>
+                            <li><svg class="icon"><use href="#i-volume"/></svg>Voz (síntesis TTS)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="fns reveal">
+                    <div class="fn"><code>create-user</code><p>Crea la cuenta en Supabase Auth y la guarda en la tabla <b>usuario</b>, usando el rol de servicio seguro.</p></div>
+                    <div class="fn"><code>generate-insights</code><p>Recibe el contexto del criadero y devuelve el diagnóstico y las 3 recomendaciones de Gemini.</p></div>
+                    <div class="fn"><code>identify-breed</code><p>Recibe la foto de un conejo e identifica su raza con visión artificial.</p></div>
+                </div>
+
+                <div class="callout reveal">
+                    <span class="ico-box"><svg class="icon"><use href="#i-lock"/></svg></span>
+                    <div>
+                        <strong>Seguridad con Row Level Security (RLS)</strong>
+                        <p>Los datos de conejos, alimentación y reproducción se comparten entre todos los usuarios del criadero, pero solo con la sesión iniciada. Cada usuario se registra en la tabla <b>usuario</b>, vinculada a <b>auth.users</b>.</p>
+                    </div>
+                </div>
+
+                <div class="method reveal">
+                    <span><svg class="icon"><use href="#i-layers"/></svg>Metodología Scrum (Sprints)</span>
+                    <span><svg class="icon"><use href="#i-branch"/></svg>Git Flow: main, develop y feature/rfX</span>
+                    <span><svg class="icon"><use href="#i-file"/></svg>Proyecto de formación ADSO</span>
+                </div>
+
+                <h3 class="sub-title reveal">Así viaja la información</h3>
+
+                <div class="flows">
+                    <article class="flow reveal">
+                        <div class="flow-head"><span class="ico-box"><svg class="icon"><use href="#i-users"/></svg></span><h4>Creación de un usuario</h4></div>
+                        <ol class="flow-steps">
+                            <li><strong>El Admin llena el formulario</strong>Correo, nombre, rol y contraseña segura.</li>
+                            <li><strong>La app llama a create-user</strong>Una Edge Function con el rol de servicio.</li>
+                            <li><strong>Supabase crea la cuenta</strong>Se registra en Auth y en la tabla usuario.</li>
+                            <li><strong>El Admin entrega la contraseña</strong>No se envía correo.</li>
+                        </ol>
+                    </article>
+
+                    <article class="flow reveal" data-delay="1">
+                        <div class="flow-head"><span class="ico-box"><svg class="icon"><use href="#i-bot"/></svg></span><h4>Análisis con IA</h4></div>
+                        <ol class="flow-steps">
+                            <li><strong>Se presiona CUNITECH Insight</strong>Desde el botón flotante.</li>
+                            <li><strong>La app envía el contexto</strong>A la función generate-insights.</li>
+                            <li><strong>Gemini procesa la información</strong>Conejos, partos y mortalidad.</li>
+                            <li><strong>La app muestra el resultado</strong>Recibe un JSON y lo presenta con un diseño claro.</li>
+                        </ol>
+                    </article>
+
+                    <article class="flow reveal" data-delay="2">
+                        <div class="flow-head"><span class="ico-box"><svg class="icon"><use href="#i-zap"/></svg></span><h4>Datos compartidos</h4></div>
+                        <ol class="flow-steps">
+                            <li><strong>El Ayudante crea un registro</strong>Por ejemplo, un parto.</li>
+                            <li><strong>Se guarda en Supabase</strong>Con acceso validado por RLS.</li>
+                            <li><strong>Realtime avisa al resto</strong>Por WebSockets, sin recargar.</li>
+                            <li><strong>El Admin lo ve al instante</strong>En otra pantalla o dispositivo.</li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== INSIGHT IA ========== -->
+<section class="insight" id="insight">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow green">CUNITECH Insight</span>
+            <h2>Un asesor con <em>IA</em> que analiza tu criadero</h2>
+            <p>Insight no es un chat: analiza los datos de tu granja y te entrega un diagnóstico general con 3 recomendaciones. Así funciona.</p>
+        </div>
+
+        <div class="ix-steps">
+            <article class="ix-step reveal">
+                <span class="ix-num">1</span>
+                <span class="ico-box"><svg class="icon"><use href="#i-bot"/></svg></span>
+                <h3>Abres Insight</h3>
+                <p>Desde el botón flotante de la app, presionas CUNITECH Insight.</p>
+            </article>
+
+            <article class="ix-step reveal" data-delay="1">
+                <span class="ix-num">2</span>
+                <span class="ico-box"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+                <h3>La IA analiza tu criadero</h3>
+                <p>La app envía el contexto (conejos, partos y mortalidad) y Google Gemini lo procesa.</p>
+            </article>
+
+            <article class="ix-step reveal" data-delay="2">
+                <span class="ix-num">3</span>
+                <span class="ico-box"><svg class="icon"><use href="#i-file"/></svg></span>
+                <h3>Recibes el resultado</h3>
+                <p>Ves un diagnóstico general y 3 recomendaciones, presentados con un diseño claro.</p>
+            </article>
+        </div>
+
+        <h3 class="ix-title reveal">Qué te entrega Insight</h3>
+
+        <div class="ix-grid">
+            <article class="ix-card reveal">
+                <span class="ico-box"><svg class="icon"><use href="#i-chart"/></svg></span>
+                <h4>Diagnóstico general</h4>
+                <p>Un resumen del estado de tu criadero a partir de tus conejos, partos y mortalidad.</p>
+            </article>
+
+            <article class="ix-card reveal" data-delay="1">
+                <span class="ico-box"><svg class="icon"><use href="#i-check"/></svg></span>
+                <h4>3 recomendaciones</h4>
+                <p>Tres acciones concretas para mejorar la producción y cuidar a tus animales.</p>
+            </article>
+
+            <article class="ix-card reveal" data-delay="2">
+                <span class="ico-box"><svg class="icon"><use href="#i-volume"/></svg></span>
+                <h4>Lectura en voz alta</h4>
+                <p>Un botón lee el texto con síntesis de voz neuronal, para que lo escuches mientras trabajas.</p>
+            </article>
+
+            <article class="ix-card reveal" data-delay="3">
+                <span class="ico-box"><svg class="icon"><use href="#i-camera"/></svg></span>
+                <h4>Raza por foto</h4>
+                <p>Con visión artificial, subes la foto de un conejo y la IA identifica su raza.</p>
+            </article>
+        </div>
+    </div>
+</section>
+    
+        <!-- ========== FAQ ========== -->
+        <section class="faq" id="faq">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Preguntas frecuentes</span>
+                    <h2>Resolvemos tus <em>dudas</em></h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item reveal">
+                        <summary>¿Puedo usar CUNITECH desde el celular?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Sí. Funciona en la web (Chrome) y en Android mediante un APK. En el celular el menú lateral se colapsa para no estorbar y las tarjetas se reorganizan según el espacio.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="1">
+                        <summary>¿Cómo me registro?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>No hay registro público. El Administrador crea tu cuenta desde su panel, asigna tu correo, nombre, rol y una contraseña segura (con mayúscula y número) y te la entrega directamente. No se envía ningún correo.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="2">
+                        <summary>¿Quién puede registrar tratamientos médicos?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Únicamente el Veterinario. Es el único rol que puede crear, editar o eliminar tratamientos, lo que garantiza un historial sanitario confiable.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="3">
+                        <summary>¿Los datos son privados para cada usuario?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Los datos de conejos, alimentación y reproducción se comparten entre todos los usuarios del criadero, pero solo se puede acceder a ellos con la sesión iniciada, gracias a las políticas RLS de la base de datos.</p>
+                    </details>
+
+                    <details class="faq-item reveal">
+                        <summary>¿Cómo se calcula la fecha de parto?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Al registrar una monta, el sistema calcula automáticamente la fecha probable de parto con base en una gestación de 30 a 31 días y te muestra los días restantes en el Inicio.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="1">
+                        <summary>¿Qué hace CUNITECH Insight?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Analiza el contexto de tu criadero (conejos, partos y mortalidad) y genera un diagnóstico general más 3 recomendaciones. Puede leer el texto en voz alta y también identificar la raza de un conejo a partir de una foto.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="2">
+                        <summary>¿Puedo exportar mis reportes?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Sí. Puedes descargar un PDF con logo y diseño, o un archivo CSV/Excel. El CSV usa separador ";" y BOM UTF-8, así que Excel en español lo abre correctamente.</p>
+                    </details>
+
+                    <details class="faq-item reveal" data-delay="3">
+                        <summary>¿Qué pasa si todavía no tengo datos?
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p>Si no hay conejos, tratamientos o notificaciones, la app muestra un ícono amigable con un texto explicativo en lugar de una pantalla en blanco.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#inicio" class="logo">
+                    <span class="logo-mark"><svg class="icon"><use href="#i-rabbit"/></svg></span>
+                    <span>CUNI<b>TECH</b></span>
+                </a>
+                <p>Sistema de gestión inteligente para criaderos de conejos.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#caracteristicas">Funciones</a>
+                <a href="#modulos">Módulos</a>
+                <a href="#roles">Roles</a>
+                <a href="#tecnologia">Tecnología</a>
+                <a href="#insight">Insight</a>
+                <a href="#descargas">Descargas</a>
+                <a href="#docs">Documentación</a>
+                <a href="#faq">Preguntas</a>
+            </div>
+
+            <a href="https://github.com/Sara-AprendizCBA/CuniTech_App.git" target="_blank" rel="noopener" class="gh-link">
+                <svg class="icon"><use href="#i-github"/></svg>
+                Ver Repositorio en GitHub
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> CUNITECH - Sistema de Gestión de Criaderos. Proyecto ADSO.</p>
+            <p>Creado con Flutter, Supabase y Gemini | Scrum + Git Flow</p>
+        </div>
+    </footer>
+    <button class="to-top" id="toTop" aria-label="Volver arriba">
+        <svg class="icon" style="transform: rotate(-90deg)"><use href="#i-arrow"/></svg>
+    </button>
+    <audio id="bgMusic" src="assets/audio/FNAF Security Breach OST Daycare Theme - Mouks (1080p).mp4" loop autoplay muted preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
